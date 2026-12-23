@@ -107,30 +107,67 @@ dark_css = (
         background-color: #0f172a !important;
         color: #f1f5f9 !important;
         border-color: #334155 !important;
+        caret-color: #60a5fa !important;
+    }
+    [data-testid="stForm"] input::placeholder {
+        color: #94a3b8 !important;
+        opacity: 1 !important;
+    }
+    [data-testid="stTooltipIcon"] svg {
+        fill: #94a3b8 !important;
+        color: #94a3b8 !important;
     }
     [data-testid="stForm"] [data-testid="stNumberInputStepDown"],
     [data-testid="stForm"] [data-testid="stNumberInputStepUp"] {
         background-color: #1e293b !important;
-        color: #e2e8f0 !important;
-    }
-    button[kind="secondary"], [data-testid="stBaseButton-secondary"] {
-        background-color: #162033 !important;
-        color: #e2e8f0 !important;
+        color: #f1f5f9 !important;
         border-color: #334155 !important;
     }
-    button[kind="secondary"]:hover, [data-testid="stBaseButton-secondary"]:hover {
+    [data-testid="stForm"] [data-testid="stNumberInputStepDown"] svg,
+    [data-testid="stForm"] [data-testid="stNumberInputStepUp"] svg {
+        fill: #f1f5f9 !important;
+        color: #f1f5f9 !important;
+    }
+    button[kind="secondary"],
+    [data-testid="stBaseButton-secondary"],
+    [data-testid="stBaseButton-secondaryFormSubmit"] {
+        background-color: #162033 !important;
+        color: #e2e8f0 !important;
+        border: 1px solid #334155 !important;
+    }
+    button[kind="secondary"]:hover,
+    [data-testid="stBaseButton-secondary"]:hover,
+    [data-testid="stBaseButton-secondaryFormSubmit"]:hover {
         border-color: #60a5fa !important;
         color: #ffffff !important;
     }
-    [data-testid="stPills"] button[aria-pressed="false"] {
-        background-color: #162033 !important;
-        color: #cbd5e1 !important;
-        border-color: #334155 !important;
-    }
-    [data-testid="stPills"] button[aria-pressed="true"] {
+    [data-testid="stBaseButton-primaryFormSubmit"] {
         background-color: #2563eb !important;
         color: #ffffff !important;
         border-color: #2563eb !important;
+    }
+    [data-testid="stBaseButton-pills"],
+    [data-testid="stButtonGroup"] button[aria-pressed="false"] {
+        background-color: #162033 !important;
+        color: #cbd5e1 !important;
+        border: 1px solid #334155 !important;
+    }
+    [data-testid="stBaseButton-pills"]:hover,
+    [data-testid="stButtonGroup"] button[aria-pressed="false"]:hover {
+        border-color: #60a5fa !important;
+        color: #ffffff !important;
+    }
+    [data-testid="stBaseButton-pillsActive"],
+    [data-testid="stButtonGroup"] button[aria-pressed="true"] {
+        background-color: #2563eb !important;
+        color: #ffffff !important;
+        border: 1px solid #2563eb !important;
+    }
+    [data-testid="stBaseButton-pills"] p,
+    [data-testid="stBaseButton-pillsActive"] p,
+    [data-testid="stBaseButton-secondaryFormSubmit"] p,
+    [data-testid="stBaseButton-primaryFormSubmit"] p {
+        color: inherit !important;
     }
     """
     if st.session_state["dark_mode"]
@@ -1020,21 +1057,18 @@ else:
             key="form_kat",
         )
 
-        col_edu, col_tipe = st.columns(2)
-        with col_edu:
-            in_edu = selector_widget(
-                "Pendidikan Terakhir • Langsung Pencet",
-                edu_options,
-                default=st.session_state["search_params"]["pendidikan"],
-                key="form_edu",
-            )
-        with col_tipe:
-            in_tipe = selector_widget(
-                "Tipe Pekerjaan • Langsung Pencet",
-                tipe_options,
-                default=st.session_state["search_params"]["tipe"],
-                key="form_tipe",
-            )
+        in_edu = selector_widget(
+            "Pendidikan Terakhir • Langsung Pencet",
+            edu_options,
+            default=st.session_state["search_params"]["pendidikan"],
+            key="form_edu",
+        )
+        in_tipe = selector_widget(
+            "Tipe Pekerjaan • Langsung Pencet",
+            tipe_options,
+            default=st.session_state["search_params"]["tipe"],
+            key="form_tipe",
+        )
 
         in_skill = st.text_input(
             "Skill yang Dimiliki (pisahkan dengan koma)",
