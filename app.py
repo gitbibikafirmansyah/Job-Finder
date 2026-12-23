@@ -673,7 +673,7 @@ def render_job_card_html(idx: int, item: dict, is_search_result: bool, skill_use
 def run_job_search(df, data_urut, model_xgb, params: dict):
     kategori = params["kategori"]
     gaji_min = params["gaji_min"]
-    kota_q = params["kota"].strip().lower()
+    kota_list = [k.strip() for k in params["kota"].lower().split(",") if k.strip()]
     edu_input = params["pendidikan"]
     exp_user = params["exp"]
     tipe_filter = params["tipe"]
@@ -695,15 +695,19 @@ def run_job_search(df, data_urut, model_xgb, params: dict):
     if tipe_filter != "Semua":
         kandidat = kandidat[kandidat["job_type"].astype(str).str.upper() == tipe_filter]
 
-    if kota_q:
-        kandidat = kandidat[kandidat["location"].astype(str).str.lower().str.contains(kota_q, regex=False, na=False)]
+    if kota_list:
+        loc_series = kandidat["location"].astype(str).str.lower()
+        kota_mask = pd.Series(False, index=kandidat.index)
+        for kota_item in kota_list:
+            kota_mask = kota_mask | loc_series.str.contains(kota_item, regex=False, na=False)
+        kandidat = kandidat[kota_mask]
 
     if gaji_min > 0:
         no_salary = (kandidat["min_gaji"] == 0) & (kandidat["max_gaji"] == 0)
         kandidat = kandidat[no_salary | (kandidat["min_gaji"] >= gaji_min)]
 
     if len(kandidat) == 0:
-        return [], "Tidak ada kandidat", 0
+        return [], "Tidak ada kandidat", len(df_kandidat)
 
     # Calculate match score (identical formula to main.py)
     hasil = []
