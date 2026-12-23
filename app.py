@@ -18,7 +18,7 @@ from preprocessing import (
 # Page Config
 # ---------------------------------------------------------------------------
 st.set_page_config(
-    page_title="AHS Job Finder — Sistem Pencarian Lowongan Kerja",
+    page_title="Cari Kerja — Sistem Pencarian Lowongan Kerja",
     page_icon="💼",
     layout="wide",
     initial_sidebar_state="collapsed",
