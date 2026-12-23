@@ -1,0 +1,11 @@
+# Dataset mentah ~98 MB (melebihi / mendekati batas GitHub 100 MB)
+# Aplikasi menggunakan glints_clean.csv (9.3 MB)
+glints_dataset - Copy.csv
+
+# File preview sementara & cache Python
+preview_ui.html
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
