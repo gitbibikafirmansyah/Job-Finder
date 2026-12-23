@@ -128,45 +128,55 @@ dark_css = (
         fill: #f1f5f9 !important;
         color: #f1f5f9 !important;
     }
-    button[kind="secondary"],
-    [data-testid="stBaseButton-secondary"],
-    [data-testid="stBaseButton-secondaryFormSubmit"] {
+    [data-testid="stAppViewContainer"] button[kind="secondary"],
+    [data-testid="stAppViewContainer"] button[kind="secondaryFormSubmit"],
+    [data-testid="stAppViewContainer"] [data-testid="stBaseButton-secondary"],
+    [data-testid="stAppViewContainer"] [data-testid="stBaseButton-secondaryFormSubmit"] {
         background-color: #162033 !important;
         color: #e2e8f0 !important;
         border: 1px solid #334155 !important;
     }
-    button[kind="secondary"]:hover,
-    [data-testid="stBaseButton-secondary"]:hover,
-    [data-testid="stBaseButton-secondaryFormSubmit"]:hover {
+    [data-testid="stAppViewContainer"] button[kind="secondary"]:hover,
+    [data-testid="stAppViewContainer"] button[kind="secondaryFormSubmit"]:hover,
+    [data-testid="stAppViewContainer"] [data-testid="stBaseButton-secondary"]:hover,
+    [data-testid="stAppViewContainer"] [data-testid="stBaseButton-secondaryFormSubmit"]:hover {
         border-color: #60a5fa !important;
         color: #ffffff !important;
     }
-    [data-testid="stBaseButton-primaryFormSubmit"] {
+    [data-testid="stAppViewContainer"] button[kind="primaryFormSubmit"],
+    [data-testid="stAppViewContainer"] [data-testid="stBaseButton-primaryFormSubmit"] {
         background-color: #2563eb !important;
         color: #ffffff !important;
         border-color: #2563eb !important;
     }
-    [data-testid="stBaseButton-pills"],
-    [data-testid="stButtonGroup"] button[aria-pressed="false"] {
+    [data-testid="stAppViewContainer"] button[kind="pills"],
+    [data-testid="stAppViewContainer"] [data-testid="stBaseButton-pills"],
+    [data-testid="stAppViewContainer"] [data-testid="stButtonGroup"] button[aria-pressed="false"],
+    [data-testid="stAppViewContainer"] [data-baseweb="button-group"] button[aria-pressed="false"] {
         background-color: #162033 !important;
         color: #cbd5e1 !important;
         border: 1px solid #334155 !important;
     }
-    [data-testid="stBaseButton-pills"]:hover,
-    [data-testid="stButtonGroup"] button[aria-pressed="false"]:hover {
+    [data-testid="stAppViewContainer"] button[kind="pills"]:hover,
+    [data-testid="stAppViewContainer"] [data-testid="stBaseButton-pills"]:hover,
+    [data-testid="stAppViewContainer"] [data-testid="stButtonGroup"] button[aria-pressed="false"]:hover {
         border-color: #60a5fa !important;
         color: #ffffff !important;
     }
-    [data-testid="stBaseButton-pillsActive"],
-    [data-testid="stButtonGroup"] button[aria-pressed="true"] {
+    [data-testid="stAppViewContainer"] button[kind="pillsActive"],
+    [data-testid="stAppViewContainer"] [data-testid="stBaseButton-pillsActive"],
+    [data-testid="stAppViewContainer"] [data-testid="stButtonGroup"] button[aria-pressed="true"],
+    [data-testid="stAppViewContainer"] [data-baseweb="button-group"] button[aria-pressed="true"] {
         background-color: #2563eb !important;
         color: #ffffff !important;
         border: 1px solid #2563eb !important;
     }
-    [data-testid="stBaseButton-pills"] p,
-    [data-testid="stBaseButton-pillsActive"] p,
-    [data-testid="stBaseButton-secondaryFormSubmit"] p,
-    [data-testid="stBaseButton-primaryFormSubmit"] p {
+    [data-testid="stAppViewContainer"] button[kind="pills"] *,
+    [data-testid="stAppViewContainer"] button[kind="pillsActive"] *,
+    [data-testid="stAppViewContainer"] button[kind="secondaryFormSubmit"] *,
+    [data-testid="stAppViewContainer"] button[kind="primaryFormSubmit"] *,
+    [data-testid="stAppViewContainer"] [data-testid="stBaseButton-pills"] *,
+    [data-testid="stAppViewContainer"] [data-testid="stBaseButton-pillsActive"] * {
         color: inherit !important;
     }
     """
